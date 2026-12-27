@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para mi querida Luciana ❤️</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Tipografías románticas y elegantes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Configuración de fuentes y variables */
+    :root {
+      --bg-dark: #2a0a18;
+      --bg-mid: #4a1228;
+      --accent-rose: #f43f5e;
+      --accent-blush: #fda4af;
+      --accent-gold: #e6c280;
+      --paper-cream: #fffaf5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Lora', serif;
+      background: radial-gradient(circle at 20% 20%, #5c1833 0%, #2d0b1a 45%, #16050d 100%);
+      color: #fff1f2;
+      overflow-x: hidden;
+    }
+
+    .font-title {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-hand {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .font-ui {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Fondo de partículas y canvas de explosión */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    /* Estrellas / destellos suaves en el fondo */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(80px);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -25px) scale(1.12); }
+    }
+
+    /* Contenedor del sobre 3D */
+    .envelope-stage {
+      perspective: 1200px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(340px, 88vw);
+      height: min(230px, 60vw);
+      cursor: pointer;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+      transform-style: preserve-3d;
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-6px) scale(1.03);
+    }
+
+    .envelope-wrapper.pulse-idle {
+      animation: gentleFloat 3.4s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Base trasera del sobre */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #fce7f3, #fbcfe8);
+      border-radius: 16px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(244, 63, 94, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      overflow: hidden;
+    }
+
+    /* Carta asomando dentro del sobre */
+    .envelope-inner-letter {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: 8%;
+      height: 82%;
+      background: var(--paper-cream);
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+      border: 1px solid #f3dfd0;
+    }
+
+    /* Pliegues frontales del sobre */
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      border-radius: 16px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-front::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #fff1f2 0%, #fecdd3 100%);
+      clip-path: polygon(0 0, 50% 54%, 0 100%);
+      filter: drop-shadow(2px 0 4px rgba(136, 19, 55, 0.08));
+    }
+
+    .envelope-front::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(200deg, #fff1f2 0%, #fda4af 100%);
+      clip-path: polygon(100% 0, 50% 54%, 100% 100%);
+      filter: drop-shadow(-2px 0 4px rgba(136, 19, 55, 0.08));
+    }
+
+    .envelope-bottom {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: linear-gradient(0deg, #fda4af 0%, #ffe4e6 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-radius: 0 0 16px 16px;
+      pointer-events: none;
+    }
+
+    /* Solapa superior 3D */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 62%;
+      background: linear-gradient(180deg, #fff5f5 0%, #fecdd3 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s ease;
+      z-index: 6;
+      filter: drop-shadow(0 6px 8px rgba(136, 19, 55, 0.16));
+      backface-visibility: visible;
+    }
+
+    /* Sello de cera en forma de corazón */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      height: 58px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #fb7185, #be123c 65%, #881337 100%);
+      box-shadow: 0 8px 20px rgba(136, 19, 55, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.4);
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      animation: heartbeat 1.8s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      14% { transform: translate(-50%, -50%) scale(1.1); }
+      28% { transform: translate(-50%, -50%) scale(1); }
+      42% { transform: translate(-50%, -50%) scale(1.08); }
+      70% { transform: translate(-50%, -50%) scale(1); }
+    }
+
+    /* Estado abierto del sobre */
+    .envelope-wrapper.is-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-wrapper.is-open .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.4);
+      pointer-events: none;
+    }
+
+    .envelope-wrapper.is-open .envelope-inner-letter {
+      transform: translateY(-58%);
+      z-index: 3;
+    }
+
+    /* Tarjeta de la carta desplegada */
+    .letter-card {
+      background:
+        radial-gradient(circle at top right, rgba(253, 164, 175, 0.16), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(230, 194, 128, 0.16), transparent 45%),
+        var(--paper-cream);
+      color: #4a2330;
+      border: 1px solid rgba(212, 163, 115, 0.45);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.55),
+        0 0 0 6px rgba(255, 250, 245, 0.9),
+        0 0 0 8px rgba(230, 194, 128, 0.45);
+      position: relative;
+      transform-origin: center bottom;
+      opacity: 0;
+      transform: translateY(40px) scale(0.92);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .letter-card.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Marco interior ornamental */
+    .letter-inner-border {
+      border: 1px dashed rgba(190, 18, 60, 0.25);
+      border-radius: 18px;
+      position: relative;
+    }
+
+    /* Revelado progresivo de párrafos */
+    .reveal-line {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal-line.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Botones con brillo */
+    .btn-glow {
+      background: linear-gradient(135deg, #f43f5e 0%, #be123c 100%);
+      box-shadow: 0 10px 28px rgba(244, 63, 94, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(244, 63, 94, 0.55);
+      filter: brightness(1.05);
+    }
+
+    .btn-glow:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Transiciones de pantallas */
+    .fade-out-screen {
+      opacity: 0 !important;
+      transform: scale(0.94) translateY(-16px) !important;
+      pointer-events: none;
+    }
+
+    /* Esquinas decorativas SVG */
+    .corner-flourish {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      color: rgba(190, 18, 60, 0.35);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col items-center justify-center min-h-screen px-4 py-8 sm:py-12">
+
+  <!-- Luces ambientales de fondo -->
+  <div class="ambient-orb w-72 h-72 bg-rose-500 top-[-40px] left-[-60px]"></div>
+  <div class="ambient-orb w-96 h-96 bg-pink-400 bottom-[-80px] right-[-80px]" style="animation-delay: -4s;"></div>
+  <div class="ambient-orb w-64 h-64 bg-amber-300 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-20" style="animation-delay: -7s;"></div>
+
+  <!-- Canvas para lluvia de corazones, pétalos y explosión -->
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- ================= PANTALLA INICIAL (SOBRE) ================= -->
+  <main id="introScreen" class="relative z-10 w-full max-w-xl flex flex-col items-center text-center transition-all duration-700 ease-out">
+
+    <span class="font-ui text-xs sm:text-sm uppercase tracking-[0.28em] text-rose-200/80 mb-3 px-4 py-1.5 rounded-full border border-rose-200/20 bg-white/5 backdrop-blur-sm">
+      Un pequeño detalle con todo mi corazón
+    </span>
+
+    <h1 class="font-title text-5xl sm:text-6xl md:text-7xl text-rose-100 drop-shadow-[0_4px_20px_rgba(244,63,94,0.45)] leading-tight mb-2">
+      Es para ti esto,
+    </h1>
+    <p class="font-hand text-3xl sm:text-4xl text-rose-300 mb-10 sm:mb-12">
+      querida Luciana...
+    </p>
+
+    <!-- Sobre interactivo 3D -->
+    <div class="envelope-stage mb-10">
+      <div id="envelope" class="envelope-wrapper pulse-idle" role="button" tabindex="0" aria-label="Abrir carta para Luciana">
+        <div class="envelope-back"></div>
+
+        <!-- Papel asomando dentro -->
+        <div class="envelope-inner-letter px-4">
+          <p class="font-title text-2xl sm:text-3xl text-rose-700">Para Luciana</p>
+          <div class="w-12 h-px bg-rose-300 my-1.5"></div>
+          <p class="text-[11px] sm:text-xs text-rose-900/70 italic">Con todo mi amor</p>
+        </div>
+
+        <div class="envelope-front"></div>
+        <div class="envelope-bottom"></div>
+        <div class="envelope-flap"></div>
+
+        <!-- Sello de corazón -->
+        <div class="wax-seal" aria-hidden="true">
+          <svg class="w-7 h-7 text-rose-50 drop-shadow" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botón de acción -->
+    <button id="openBtn" class="btn-glow font-ui text-sm sm:text-base font-semibold text-white px-8 py-3.5 rounded-full flex items-center gap-2.5 cursor-pointer">
+      <span>Abrir carta</span>
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+    </button>
+
+    <p class="font-ui text-xs text-rose-200/60 mt-4">
+      Toca el sobre o el botón para descubrirla
+    </p>
+  </main>
+
+  <!-- ================= PANTALLA DE LA CARTA ================= -->
+  <section id="letterScreen" class="relative z-20 w-full max-w-2xl hidden">
+    <article id="letterCard" class="letter-card rounded-3xl p-5 sm:p-8 md:p-10 mx-auto">
+
+      <!-- Esquinas ornamentales -->
+      <svg class="corner-flourish top-3 left-3" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M4 36V12C4 7.58 7.58 4 12 4H36" />
+        <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+      </svg>
+      <svg class="corner-flourish top-3 right-3 rotate-90" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M4 36V12C4 7.58 7.58 4 12 4H36" />
+        <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+      </svg>
+      <svg class="corner-flourish bottom-3 left-3 -rotate-90" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M4 36V12C4 7.58 7.58 4 12 4H36" />
+        <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+      </svg>
+      <svg class="corner-flourish bottom-3 right-3 rotate-180" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M4 36V12C4 7.58 7.58 4 12 4H36" />
+        <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+      </svg>
+
+      <div class="letter-inner-border px-5 py-7 sm:px-9 sm:py-10">
+
+        <!-- Encabezado de la carta -->
+        <header class="text-center mb-7 reveal-line">
+          <div class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-rose-100 text-rose-600 mb-3 shadow-inner">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <h2 class="font-title text-4xl sm:text-5xl md:text-6xl text-rose-700 leading-tight">
+            Mi querida Luciana
+          </h2>
+          <div class="flex items-center justify-center gap-3 mt-3">
+            <span class="w-12 h-px bg-rose-300"></span>
+            <span class="text-rose-400 text-xs">✦</span>
+            <span class="w-12 h-px bg-rose-300"></span>
+          </div>
+        </header>
+
+        <!-- Cuerpo emotivo de la carta -->
+        <div class="space-y-4 sm:space-y-5 text-[15px] sm:text-[17px] leading-relaxed text-[#4f2634] text-left sm:text-justify">
+          <p class="reveal-line">
+            Hice este pequeño rincón solo para ti, porque a veces las palabras que uno guarda en el corazón merecen un lugar bonito donde quedarse. Sé que no todo siempre es perfecto y que a veces tenemos problemas, pero quiero que tengas una certeza por encima de cualquier cosa: <span class="font-semibold text-rose-700">tú eres lo más importante para mí</span>.
+          </p>
+
+          <p class="reveal-line">
+            Perdóname si en algún momento llegaste a sentir que no te amo. La verdad es completamente la opuesta: <span class="italic font-medium text-rose-700">te amo demasiado</span>, mucho más de lo que a veces sé demostrar.
+          </p>
+
+          <p class="reveal-line">
+            Reconozco con toda humildad que cometo errores y que no siempre hago las cosas bien, pero te prometo que lucho y sigo intentando mejorar cada día para estar bien contigo, para cuidarte y para merecer la mujer tan maravillosa que eres.
+          </p>
+
+          <p class="reveal-line">
+            Lamento de corazón todo el daño que te pude haber hecho. Quiero que sepas que mi amor por ti es completamente sincero y que lo último que deseo en este mundo es seguir haciéndote daño.
+          </p>
+
+          <p class="reveal-line">
+            También quiero decirte que <span class="font-semibold text-rose-700">te perdono por todo lo malo</span> que hayamos vivido. Elijo soltar los tropiezos y quedarme con lo hermoso que construimos juntos, con lo real que siento cuando estoy contigo.
+          </p>
+
+          <p class="reveal-line">
+            Porque amo todo de ti: amo lo linda que eres, tu lado juguetón, lo increíblemente alegre que eres y esa forma tan única que tienes de iluminar mis días y sacarme una sonrisa incluso cuando el mundo pesa.
+          </p>
+        </div>
+
+        <!-- Cierre y firma -->
+        <footer class="mt-8 pt-6 border-t border-rose-200/70 text-center reveal-line">
+          <p class="font-hand text-2xl sm:text-3xl text-rose-700 mb-1">
+            Gracias por ser tú, por tu luz y por seguir aquí.
+          </p>
+          <p class="text-sm text-rose-900/70 italic mt-3">
+            Con todo mi amor y sinceridad,
+          </p>
+          <p class="font-title text-3xl sm:text-4xl text-rose-600 mt-1">
+            Siempre tuyo ❤️
+          </p>
+        </footer>
+
+        <!-- Controles interactivos -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3 reveal-line">
+          <button id="heartsBtn" class="btn-glow font-ui text-xs sm:text-sm font-semibold text-white px-6 py-2.5 rounded-full flex items-center gap-2 cursor-pointer">
+            <span>Lluvia de corazones</span>
+            <span>💖</span>
+          </button>
+
+          <button id="closeBtn" class="font-ui text-xs sm:text-sm font-semibold text-rose-700 bg-rose-100 hover:bg-rose-200 border border-rose-300/70 px-6 py-2.5 rounded-full transition-all duration-200 cursor-pointer">
+            Guardar carta ✉️
+          </button>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <script>
+    // ================== CONFIGURACIÓN DE CANVAS (PARTÍCULAS Y EXPLOSIÓN) ==================
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = 0;
+    let height = 0;
+    const ambientParticles = [];
+    const burstParticles = [];
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Dibuja un corazón vectorial suave
+    function drawHeart(x, y, size, color, alpha, rotation = 0) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotation);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      const topCurveHeight = size * 0.3;
+      ctx.moveTo(0, topCurveHeight);
+      ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+      ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.15, 0, size);
+      ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.15, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+      ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Dibuja un pétalo ovalado
+    function drawPetal(x, y, size, color, alpha, rotation) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotation);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, size * 0.45, size * 0.85, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Dibuja un destello tipo estrella de 4 puntas
+    function drawSparkle(x, y, size, color, alpha, rotation) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotation);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      for (let i = 0; i < 4; i++) {
+        const angle = (i * Math.PI) / 2;
+        ctx.lineTo(Math.cos(angle) * size, Math.sin(angle) * size);
+        ctx.lineTo(Math.cos(angle + Math.PI / 4) * (size * 0.25), Math.sin(angle + Math.PI / 4) * (size * 0.25));
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    const palette = ['#fb7185', '#f43f5e', '#fda4af', '#ffe4e6', '#f9a8d4', '#fde68a'];
+
+    // Crea corazones ambientales que flotan suavemente
+    function initAmbient() {
+      ambientParticles.length = 0;
+      const count = Math.min(26, Math.floor(width / 45));
+      for (let i = 0; i < count; i++) {
+        ambientParticles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: 8 + Math.random() * 14,
+          speedY: 0.35 + Math.random() * 0.65,
+          sway: Math.random() * Math.PI * 2,
+          swaySpeed: 0.01 + Math.random() * 0.015,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          alpha: 0.16 + Math.random() * 0.26,
+          rotation: (Math.random() - 0.5) * 0.5
+        });
+      }
+    }
+    initAmbient();
+
+    // Dispara explosión romántica ("¡pum!")
+    function triggerBurst(originX = width / 2, originY = height / 2, amount = 75) {
+      for (let i = 0; i < amount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 3 + Math.random() * 9.5;
+        const types = ['heart', 'heart', 'petal', 'sparkle'];
+        const type = types[Math.floor(Math.random() * types.length)];
+
+        burstParticles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (2 + Math.random() * 3.5),
+          gravity: 0.12 + Math.random() * 0.08,
+          drag: 0.985,
+          size: type === 'sparkle' ? 6 + Math.random() * 8 : 10 + Math.random() * 14,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          alpha: 1,
+          decay: 0.008 + Math.random() * 0.008,
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.14,
+          type
+        });
+      }
+    }
+
+    // Bucle principal de animación
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Partículas ambientales de fondo
+      for (const p of ambientParticles) {
+        p.y -= p.speedY;
+        p.sway += p.swaySpeed;
+        p.x += Math.sin(p.sway) * 0.45;
+        if (p.y < -30) {
+          p.y = height + 30;
+          p.x = Math.random() * width;
+        }
+        drawHeart(p.x, p.y, p.size, p.color, p.alpha, p.rotation);
+      }
+
+      // Explosión de corazones / pétalos / destellos
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const b = burstParticles[i];
+        b.vx *= b.drag;
+        b.vy = b.vy * b.drag + b.gravity;
+        b.x += b.vx;
+        b.y += b.vy;
+        b.rotation += b.vRot;
+        b.alpha -= b.decay;
+
+        if (b.alpha <= 0 || b.y > height + 50) {
+          burstParticles.splice(i, 1);
+          continue;
+        }
+
+        if (b.type === 'heart') {
+          drawHeart(b.x, b.y, b.size, b.color, b.alpha, b.rotation);
+        } else if (b.type === 'petal') {
+          drawPetal(b.x, b.y, b.size, b.color, b.alpha, b.rotation);
+        } else {
+          drawSparkle(b.x, b.y, b.size, b.color, b.alpha, b.rotation);
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    window.onload = function () {
+      animate();
+    };
+
+    // ================== INTERACCIÓN DE APERTURA Y CIERRE ==================
+    const introScreen = document.getElementById('introScreen');
+    const letterScreen = document.getElementById('letterScreen');
+    const letterCard = document.getElementById('letterCard');
+    const envelope = document.getElementById('envelope');
+    const openBtn = document.getElementById('openBtn');
+    const heartsBtn = document.getElementById('heartsBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const revealLines = document.querySelectorAll('.reveal-line');
+
+    let isAnimating = false;
+
+    function openLetter() {
+      if (isAnimating) return;
+      isAnimating = true;
+
+      // 1. Abrir sobre 3D
+      envelope.classList.remove('pulse-idle');
+      envelope.classList.add('is-open');
+
+      // 2. Explosión de corazones desde el centro del sobre
+      const rect = envelope.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      setTimeout(() => triggerBurst(cx, cy, 90), 280);
+
+      // 3. Transición a la carta desplegada
+      setTimeout(() => {
+        introScreen.classList.add('fade-out-screen');
+      }, 650);
+
+      setTimeout(() => {
+        introScreen.classList.add('hidden');
+        letterScreen.classList.remove('hidden');
+
+        // Forzar reflow para animar la entrada
+        void letterCard.offsetWidth;
+        letterCard.classList.add('show');
+
+        // Revelado progresivo de cada párrafo
+        revealLines.forEach((line, index) => {
+          setTimeout(() => {
+            line.classList.add('visible');
+          }, 260 + index * 240);
+        });
+
+        // Desplazar suavemente hacia arriba en móviles
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isAnimating = false;
+      }, 1150);
+    }
+
+    function closeLetter() {
+      if (isAnimating) return;
+      isAnimating = true;
+
+      letterCard.classList.remove('show');
+      revealLines.forEach(line => line.classList.remove('visible'));
+
+      setTimeout(() => {
+        letterScreen.classList.add('hidden');
+        introScreen.classList.remove('hidden');
+        envelope.classList.remove('is-open');
+        envelope.classList.add('pulse-idle');
+
+        void introScreen.offsetWidth;
+        introScreen.classList.remove('fade-out-screen');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isAnimating = false;
+      }, 550);
+    }
+
+    envelope.addEventListener('click', openLetter);
+    envelope.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLetter();
+      }
+    });
+    openBtn.addEventListener('click', openLetter);
+
+    heartsBtn.addEventListener('click', () => {
+      triggerBurst(width * 0.3, height * 0.4, 45);
+      triggerBurst(width * 0.7, height * 0.4, 45);
+    });
+
+    closeBtn.addEventListener('click', closeLetter);
+  </script>
+</body>
+</html>
